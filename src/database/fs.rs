@@ -44,7 +44,7 @@ impl Database {
         ];
         let mut config = Config::default();
         config.mount_options = mount_options;
-        config.acl = SessionACL::All;
+        config.acl = SessionACL::RootAndOwner;
         let fs = DatabaseFilesystem::new(self.repository, tree, substance, uid, gid);
         fuser::mount(fs, mountpoint, &config)?;
         Ok(())
